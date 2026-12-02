@@ -9,8 +9,8 @@ final marketProvider = Provider<MockMarketFeed>((ref) {
 });
 
 
-final marketQuotesProvider = StreamProvider<Map<String, Quote>>((ref) async* {
+final marketQuotesProvider = StreamProvider.family<Quote, String>((ref, symbol) async* {
   final feed = ref.watch(marketProvider);
-  yield* Stream.value(feed.quotes);     
-  yield* feed.ticks.map((_) => feed.quotes);
+  yield feed.quotes[symbol]!;
+  yield* feed.ticks.where((q) => q.symbol == symbol);
 });

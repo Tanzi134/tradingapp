@@ -13,7 +13,17 @@ class Quote {
 
   double get changePercent => change.parcentOf(fulldayprice);
 
-  bool get isUp => change > fulldayprice;
-  bool get isDown => change < fulldayprice;
+  bool get isUp => ctp > fulldayprice;
+  bool get isDown => ctp < fulldayprice;
+
+  String get changeText {
+    final sign =  change.paise > 0 ? '+': '';
+    return '$sign${change.format(withSymbol : false)}';
+  }
+
+  String  get chnagePercentText {
+    final sign  = changePercent > 0 ? '+' : '';
+    return '$sign${changePercent.toStringAsFixed(2)}';
+  }
 
 }

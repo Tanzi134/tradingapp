@@ -5,9 +5,10 @@ import '../../../core/money/constant/stock.dart';
 import '../../../core/money/money.dart';
 import '../market.dart';
 import '../quote.dart';
+import '../../../core/money/constant/feed_config.dart';
 
 class MockMarketFeed implements MarketFeed {
-  MockMarketFeed({this.tickInterval = const Duration(milliseconds: 200)}) {
+  MockMarketFeed({this.tickInterval = TickInterval}) {
     for (final s in allStocks){
       _quotes[s.symbol] = Quote(symbol: s.symbol , ctp: s.startingprice, fulldayprice: s.startingprice);
       }

@@ -1,9 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/mock_marketdata.dart';
 import '../quote.dart';
+import '../../../core/money/constant/feed_config.dart';
 
 final marketProvider = Provider<MockMarketFeed>((ref) {
-  final feed = MockMarketFeed();
+  final feed = MockMarketFeed(tickInterval: TickInterval);
   ref.onDispose(feed.dispose);
   return feed;
 });

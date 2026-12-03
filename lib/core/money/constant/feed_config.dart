@@ -1,0 +1,1 @@
+const TickInterval = Duration(milliseconds: 200);

@@ -35,6 +35,7 @@ class Money implements Comparable <Money>{
   bool operator < (Money o) => paise < o.paise;
   bool operator <= (Money o) => paise <= o.paise;
 
+
   // devide by positive int. rounding half away from zero
 
   Money devideBy(int n) {
